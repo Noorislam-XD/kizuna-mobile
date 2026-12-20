@@ -1,0 +1,41 @@
+name: Beta monitoring
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/beta.yml'
+      - '.github/scripts/check_beta.py'
+
+permissions:
+  contents: read
+
+jobs:
+  service:
+    if: github.repository == 'Noorislam-XD/kizuna-mobile'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check readiness, database and public support pages
+        run: python3 .github/scripts/check_beta.py health
+
+  download:
+    if: github.repository == 'Noorislam-XD/kizuna-mobile'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify signed Android release and source checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: python3 .github/scripts/check_beta.py release
