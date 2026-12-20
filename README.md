@@ -1,4 +1,24 @@
-# Kizuna mobile 0.3.1 beta
+# Kizuna for Android
+
+Track anime and manga, discover your next series and take a daily quiz. Kizuna is in beta. Anyone can try offline tracking as a guest. Verified accounts are currently invitation-only.
+
+**[Download the signed Android APK](https://github.com/Noorislam-XD/kizuna-mobile/releases/download/v0.3.1-beta.13/Kizuna-0.3.1-beta-13.apk)** · [Release notes and checksums](https://github.com/Noorislam-XD/kizuna-mobile/releases/tag/v0.3.1-beta.13)
+
+## Start using Kizuna
+
+1. On Android 7 or later, install the APK from Releases. If you already have the official beta, choose Update to keep local data.
+2. Choose **Continue as guest** to search the catalogue and start a watchlist. Guest progress stays on this device.
+3. With an invitation, choose **Create an account** and verify your email to use community features, recommendations and rewards.
+
+Already registered? Sign in with your email or username. **Forgot password** sends a one-hour link that works in a browser. Open **Profile → Safety** for rules and account blocks.
+
+The GitHub APK is free and contains no payment flow. The hosted service may take a moment to wake up. We tested this build on an emulator. Physical-device feedback is welcome.
+
+[Community rules](https://kizuna-free-beta.onrender.com/terms) · [Privacy and contact](https://kizuna-free-beta.onrender.com/privacy) · [Delete account](https://kizuna-free-beta.onrender.com/delete-account) · [Report an app bug](https://github.com/Noorislam-XD/kizuna-mobile/issues/new)
+
+Keep personal information, passwords, reset links and private reports out of GitHub issues.
+
+## Source preview
 
 By default, explore episode tracking with three fictional series. Tap + to finish Cloud Garden, then tap minus to undo. The preview keeps changes in memory. It needs no login, server, analytics or API key.
 
@@ -50,4 +70,4 @@ The connected experience requires a compatible backend with authenticated POST r
 
 Original client code is licensed under [GPL-3.0-only](LICENSE). Third-party packages retain their own licenses. See [dependency inventory](DEPENDENCIES.md). No trademark license is granted for the Kizuna name or logo.
 
-The private backend, official signing keys and production services are outside this repository. No APK is included. The beta APK was tested for startup on an Android emulator. Physical device testing is pending.
+The private backend, official signing keys and production services are outside this repository. The signed APK is attached to the GitHub release. The beta APK was tested for startup on an Android emulator. Physical device testing is pending.
