@@ -1,0 +1,74 @@
+name: Mobile checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths: &changes
+      - 'lib/**'
+      - 'assets/**'
+      - 'test/**'
+      - 'android/**'
+      - 'pubspec.*'
+      - 'analysis_options.yaml'
+      - '.github/workflows/mobile.yml'
+  push:
+    branches: [main]
+    paths: *changes
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Build a temporary Android preview APK after testing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: '3.44.4'
+          channel: stable
+          cache: true
+      - name: Resolve the committed packages
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze Dart code
+        run: flutter analyze --no-pub
+      - name: Test offline preview
+        run: flutter test --no-pub --reporter expanded
+      - name: Test account and guest screens with fixtures
+        run: flutter test --no-pub --reporter expanded --dart-define=API_BASE_URL=https://kizuna-free-beta.onrender.com
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: inputs.preview
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile the offline preview without release keys
+        if: inputs.preview
+        run: |
+          flutter build apk --debug --no-pub
+          mkdir preview
+          cp build/app/outputs/flutter-apk/app-debug.apk preview/Kizuna-offline-preview.apk
+          cd preview
+          sha256sum Kizuna-offline-preview.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.preview
+        with:
+          name: offline-preview-${{ github.run_id }}
+          path: preview/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
