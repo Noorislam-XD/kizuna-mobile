@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private account help and safety reports
+    url: https://kizuna-free-beta.onrender.com/privacy#contact
+    about: Use the private form for sensitive details. Never send passwords or reset links.
+  - name: Install the Android beta
+    url: https://github.com/Noorislam-XD/kizuna-mobile/releases
+    about: Download the APK, check its checksum or read the release notes.

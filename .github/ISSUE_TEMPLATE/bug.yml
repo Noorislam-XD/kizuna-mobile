@@ -1,0 +1,52 @@
+name: Report an Android bug
+description: Tell us what happened and how to reproduce it.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Keep emails, account names, passwords, verification links and private screenshots out of it.
+        For an account issue or a safety report, use [private support](https://kizuna-free-beta.onrender.com/privacy#contact).
+  - type: input
+    id: version
+    attributes:
+      label: Kizuna version
+      placeholder: "0.3.1 beta 13"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model and Android version
+      placeholder: "Pixel 7, Android 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: When did it happen?
+      options:
+        - Before signing in
+        - In guest mode
+        - While signed in
+        - In a developer preview
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Social.
+        2. Tap Discover.
+        3. Scroll to the bottom.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include any visible error text after removing personal information.
+    validations:
+      required: true

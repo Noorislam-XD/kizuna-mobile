@@ -1,0 +1,19 @@
+name: Suggest a feature
+description: Describe one improvement to Kizuna.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Tell us where you get stuck. Leave out personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would make it easier?
+      description: A short example of how you would use it is helpful.
+    validations:
+      required: true

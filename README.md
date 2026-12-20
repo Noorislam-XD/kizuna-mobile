@@ -1,5 +1,8 @@
 # Kizuna for Android
 
+[![Mobile checks](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/mobile.yml/badge.svg?branch=main)](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/mobile.yml)
+[![Beta monitoring](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/beta.yml/badge.svg?branch=main)](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/beta.yml)
+
 Track anime and manga, discover your next series and take a daily quiz. Kizuna is in beta. Anyone can try offline tracking as a guest. Verified accounts are currently invitation-only.
 
 **[Download the signed Android APK](https://github.com/Noorislam-XD/kizuna-mobile/releases/download/v0.3.1-beta.13/Kizuna-0.3.1-beta-13.apk)** · [Release notes and checksums](https://github.com/Noorislam-XD/kizuna-mobile/releases/tag/v0.3.1-beta.13)
