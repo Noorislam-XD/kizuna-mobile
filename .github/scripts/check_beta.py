@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -76,9 +77,12 @@ def verify_release():
         builds = Path(os.environ["ANDROID_HOME"]) / "build-tools"
         tools = max((p for p in builds.iterdir() if re.fullmatch(r"\d+\.\d+\.\d+", p.name)
                      and (p / "apksigner").is_file()), key=lambda p: tuple(map(int, p.name.split("."))))
-        certs = subprocess.check_output([tools / "apksigner", "verify", "--print-certs", path], text=True)
-        signers = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)", certs)
-        require([x.lower() for x in signers] == [CERT], "Unexpected Android signing certificate")
+        # apksigner text labels vary between Android SDK versions. Use the certificate itself.
+        certs = subprocess.check_output([tools / "apksigner", "verify", "--print-certs-pem", path], text=True)
+        blocks = re.findall(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", certs, re.S)
+        fingerprints = [hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem)).hexdigest() for pem in blocks]
+        print("SDK", tools.name, "signing certificates", fingerprints)
+        require(fingerprints == [CERT], "Unexpected Android signing certificate")
         info = subprocess.check_output([tools / "aapt", "dump", "badging", path], text=True)
         require("package: name='com.kizuna.beta'" in info, "Unexpected package ID")
         require("com.android.vending.BILLING" not in info, "GitHub beta should not include Play billing")
