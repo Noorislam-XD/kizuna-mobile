@@ -43,9 +43,13 @@ Local review of locked runtime and development packages. The table describes lic
 | fake_async | 1.3.3 | Apache-style |
 | ffi | 2.2.0 | BSD-style |
 | file | 7.0.1 | BSD-style |
+| file_selector | 1.1.0 | BSD-style |
+| file_selector_android | 0.5.2+11 | BSD-style |
+| file_selector_ios | 0.5.3+6 | BSD-style |
 | file_selector_linux | 0.9.4 | BSD-style |
 | file_selector_macos | 0.9.5 | BSD-style |
 | file_selector_platform_interface | 2.7.0 | BSD-style |
+| file_selector_web | 0.9.5 | BSD-style |
 | file_selector_windows | 0.9.3+5 | BSD-style |
 | fixnum | 1.1.1 | BSD-style |
 | flutter | 0.0.0 | BSD-style |
@@ -106,6 +110,7 @@ Local review of locked runtime and development packages. The table describes lic
 | path_provider_linux | 2.2.1 | BSD-style |
 | path_provider_platform_interface | 2.1.2 | BSD-style |
 | path_provider_windows | 2.3.0 | BSD-style |
+| petitparser | 7.0.2 | MIT-style |
 | platform | 3.1.6 | BSD-style |
 | plugin_platform_interface | 2.1.8 | BSD-style |
 | pool | 1.5.2 | BSD-style |
@@ -155,6 +160,7 @@ Local review of locked runtime and development packages. The table describes lic
 | web_socket_channel | 3.0.3 | BSD-style |
 | win32 | 5.15.0 | BSD-style |
 | xdg_directories | 1.1.0 | BSD-style |
+| xml | 7.0.1 | MIT-style |
 | yaml | 3.1.3 | MIT-style |
 
 ## Android store variant

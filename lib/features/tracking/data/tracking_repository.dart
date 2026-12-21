@@ -4,7 +4,6 @@ import '../../../core/api/api_client.dart';
 import '../../../core/api/pagination.dart';
 import '../domain/models/tracking_entry.dart';
 
-
 class TrackingRepository {
   TrackingRepository(this._client);
 
@@ -58,7 +57,6 @@ class TrackingRepository {
     );
     return TrackingEntry.fromJson(res.data!);
   }
-
 
   Future<TrackingEntry> update(
     String entryId, {
@@ -133,41 +131,48 @@ final trackingRepositoryProvider = Provider<TrackingRepository>((ref) {
 
 final trackingListProvider = FutureProvider.autoDispose
     .family<List<TrackingEntry>, TrackingStatus?>((ref, status) async {
-  final page = await ref.read(trackingRepositoryProvider).list(status: status);
-  return page.items;
-});
+      final page = await ref
+          .read(trackingRepositoryProvider)
+          .list(status: status);
+      return page.items;
+    });
 
 typedef MediaTrackingListKey = ({TrackingStatus? status, String mediaType});
 
 final mediaTrackingListProvider = FutureProvider.autoDispose
     .family<List<TrackingEntry>, MediaTrackingListKey>((ref, key) async {
-  final page = await ref.read(trackingRepositoryProvider).list(
-        status: key.status,
-        mediaType: key.mediaType,
-      );
-  return page.items;
-});
+      final repo = ref.read(trackingRepositoryProvider);
+      final entries = <TrackingEntry>[];
+      while (true) {
+        final page = await repo.list(
+          status: key.status,
+          mediaType: key.mediaType,
+          limit: 100,
+          offset: entries.length,
+        );
+        entries.addAll(page.items);
+        if (!page.hasMore || page.items.isEmpty) break;
+      }
+      return entries;
+    });
 
-final trackingByAnilistProvider =
-    FutureProvider.autoDispose.family<TrackingEntry?, int>((ref, anilistId) {
-  return ref.read(trackingRepositoryProvider).byAnilistId(anilistId);
-});
+final trackingByAnilistProvider = FutureProvider.autoDispose
+    .family<TrackingEntry?, int>((ref, anilistId) {
+      return ref.read(trackingRepositoryProvider).byAnilistId(anilistId);
+    });
 
-final mangaTrackingByAnilistProvider =
-    FutureProvider.autoDispose.family<TrackingEntry?, int>((ref, anilistId) {
-  return ref.read(trackingRepositoryProvider).byAnilistId(
-        anilistId,
-        mediaType: 'manga',
-      );
-});
+final mangaTrackingByAnilistProvider = FutureProvider.autoDispose
+    .family<TrackingEntry?, int>((ref, anilistId) {
+      return ref
+          .read(trackingRepositoryProvider)
+          .byAnilistId(anilistId, mediaType: 'manga');
+    });
 
 /// Public watching list for a user (status=watching, limit 10).
 final userWatchingProvider = FutureProvider.autoDispose
     .family<List<TrackingEntry>, String>((ref, username) async {
-  final page = await ref.read(trackingRepositoryProvider).byUser(
-        username,
-        status: TrackingStatus.watching,
-        limit: 10,
-      );
-  return page.items;
-});
+      final page = await ref
+          .read(trackingRepositoryProvider)
+          .byUser(username, status: TrackingStatus.watching, limit: 10);
+      return page.items;
+    });

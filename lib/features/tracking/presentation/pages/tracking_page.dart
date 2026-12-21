@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'import_page.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -75,6 +76,15 @@ class _TrackingPageState extends ConsumerState<TrackingPage>
               )
             : const Text('Library'),
         actions: [
+          if (!_showSearch)
+            IconButton(
+              icon: const Icon(Icons.file_upload_outlined),
+              tooltip: 'Import anime',
+              onPressed: () => Navigator.of(
+                context,
+                rootNavigator: true,
+              ).push(MaterialPageRoute(builder: (_) => const ImportPage())),
+            ),
           IconButton(
             onPressed: () => context.go('/collections'),
             icon: const Icon(Icons.collections_bookmark_outlined),

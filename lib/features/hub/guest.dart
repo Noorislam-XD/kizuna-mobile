@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/theme_provider.dart';
 import 'home.dart';
+import '../tracking/presentation/pages/import_page.dart';
 
 const _key = 'guest.progress.v1';
 
@@ -58,6 +59,25 @@ class _GuestState extends ConsumerState<GuestLibrary> {
   void dispose() {
     query.dispose();
     super.dispose();
+  }
+
+  Future<int> _import(Map<String, int> entries) async {
+    final next = {...entries, ...progress};
+    final added = next.length - progress.length;
+    final ok = await ref
+        .read(sharedPreferencesProvider)
+        .setString(_key, jsonEncode(next));
+    if (!ok) throw StateError('Could not save');
+    if (mounted) {
+      query.clear();
+      setState(() {
+        progress = next;
+        library = true;
+        kind = 0;
+        term = '';
+      });
+    }
+    return added;
   }
 
   Future<void> save(_Title title, int? count) async {
@@ -183,7 +203,22 @@ class _GuestState extends ConsumerState<GuestLibrary> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Guest library')),
+      appBar: AppBar(
+        title: const Text('Guest library'),
+        actions: [
+          IconButton(
+            tooltip: 'Import anime',
+            icon: const Icon(Icons.file_upload_outlined),
+            onPressed: saving
+                ? null
+                : () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => ImportPage(guest: _import),
+                    ),
+                  ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: FutureBuilder<List<_Title>>(
           future: titles,

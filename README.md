@@ -3,23 +3,43 @@
 [![Mobile checks](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/mobile.yml/badge.svg?branch=main)](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/mobile.yml)
 [![Beta monitoring](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/beta.yml/badge.svg?branch=main)](https://github.com/Noorislam-XD/kizuna-mobile/actions/workflows/beta.yml)
 
-Track anime and manga, discover your next series and take a daily quiz. Kizuna is in beta. Anyone can try offline tracking as a guest. Verified accounts are currently invitation-only.
+Track anime and manga, discover your next series and take a daily quiz. Kizuna is in beta. Anyone can try offline tracking as a guest. Registration is open. Verify your email to join the community.
 
-**[Download the signed Android APK](https://github.com/Noorislam-XD/kizuna-mobile/releases/download/v0.3.1-beta.13/Kizuna-0.3.1-beta-13.apk)** · [Release notes and checksums](https://github.com/Noorislam-XD/kizuna-mobile/releases/tag/v0.3.1-beta.13)
+**[Download the signed Android APK](https://github.com/Noorislam-XD/kizuna-mobile/releases/download/v0.3.2-beta.14/Kizuna-0.3.2-beta-14.apk)** · [Release notes and checksums](https://github.com/Noorislam-XD/kizuna-mobile/releases/tag/v0.3.2-beta.14)
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="32%" alt="Kizuna Home with recommendations and anime and manga shelves">
+  <img src="docs/screenshots/quiz.png" width="32%" alt="Daily quiz question in Play">
+  <img src="docs/screenshots/style.png" width="32%" alt="Style shop with profile cosmetics">
+</p>
+
+*Home, daily quiz and profile styles shown with sample data.*
 
 ## Start using Kizuna
 
 1. On Android 7 or later, install the APK from Releases. If you already have the official beta, choose Update to keep local data.
 2. Choose **Continue as guest** to search the catalogue and start a watchlist. Guest progress stays on this device.
-3. With an invitation, choose **Create an account** and verify your email to use community features, recommendations and rewards.
+3. Choose **Create an account** and verify your email to use community features, recommendations and rewards.
 
 Already registered? Sign in with your email or username. **Forgot password** sends a one-hour link that works in a browser. Open **Profile → Safety** for rules and account blocks.
 
-The GitHub APK is free and contains no payment flow. The hosted service may take a moment to wake up. We tested this build on an emulator. Physical-device feedback is welcome.
+The GitHub APK is free and contains no payment flow. The hosted service may take a moment to wake up. Physical-device feedback is welcome.
 
 [Community rules](https://kizuna-free-beta.onrender.com/terms) · [Privacy and contact](https://kizuna-free-beta.onrender.com/privacy) · [Delete account](https://kizuna-free-beta.onrender.com/delete-account) · [Report an app bug](https://github.com/Noorislam-XD/kizuna-mobile/issues/new)
 
 Keep personal information, passwords, reset links and private reports out of GitHub issues.
+
+## Bring your anime list
+
+1. Download your anime export from [MyAnimeList](https://myanimelist.net/panel.php?go=export) as XML or XML.GZ. You can also use an AniList JSON backup with media titles, status and progress.
+2. Open **Library → Import anime** or the import button in **Guest library** and choose the file.
+3. Review matches, search for alternate titles under **Needs review** and confirm your selection. Existing entries stay unchanged, so you can safely retry.
+
+The app reads the file on your device. It matches by title against the bundled catalogue, which has gaps. Accounts save selected matches with progress, status and compatible scores. Guests save only titles and episode counts locally. This is a one-time import. Changes on another platform won't sync automatically.
+
+## Change your photo
+
+Verify your email, then open **Profile → Edit Profile**, choose a photo and save. Kizuna stores a square thumbnail. Anyone with its link can view it. Replace or remove it from the same screen.
 
 ## Source preview
 
@@ -39,11 +59,11 @@ flutter run
 
 With authorized access to a compatible API, launch with
 `flutter run --dart-define=API_BASE_URL=https://your-api.example`.
-Use the origin without a trailing slash. Never pass secrets in build arguments. The connected client uses the KIZUNA catalogue for anime, manga and discovery. Legacy JSON fields named anilist_id and mal_id carry KIZUNA identifiers. External list imports are disabled in this beta. The backend, real subscriptions and signing credentials are separate.
+Use the origin without a trailing slash. Never pass secrets in build arguments. The connected client uses the KIZUNA catalogue for anime, manga and discovery. Legacy JSON fields named anilist_id and mal_id carry KIZUNA identifiers. Imports use local catalogue matches and never treat external service IDs as Kizuna IDs. The backend, real subscriptions and signing credentials are separate.
 
-## Build 13
+## Build 14
 
-The GitHub beta is free. Use **Continue as guest** for offline tracking or **Create an account** with an invited address. Verify the link from your inbox before joining the community. Existing testers should update to accept the current rules before posting. The account settings screen asks for your password before permanent removal. Profile > Safety lists blocked users and contact options. Open another profile to report or block a user.
+The GitHub beta is free. Use **Continue as guest** for offline tracking or **Create an account**. Verify the link from your inbox before joining the community. Existing testers should update to accept the current rules before posting. The account settings screen asks for your password before permanent removal. Profile > Safety lists blocked users and contact options. Open another profile to report or block a user.
 
 The preview application ID is com.kizuna.preview so local builds can coexist with the beta. For the beta variant, change the application ID to com.kizuna.beta and replace the label and URI scheme in AndroidManifest.xml with Kizuna Beta and kizuna-beta. Set your own signing information in android/key.properties. Build with flutter build apk --release --dart-define=API_BASE_URL=https://kizuna-free-beta.onrender.com. You cannot update an installed official APK with a different signing key. No signing credentials are distributed.
 

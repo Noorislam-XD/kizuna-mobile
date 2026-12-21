@@ -37,23 +37,24 @@ class ProfileStats {
   final List<String> followerAvatars;
 
   factory ProfileStats.fromJson(Map<String, dynamic> json) => ProfileStats(
-        watching: (json['watching'] as num?)?.toInt() ?? 0,
-        completed: (json['completed'] as num?)?.toInt() ?? 0,
-        planning: (json['planning'] as num?)?.toInt() ?? 0,
-        paused: (json['paused'] as num?)?.toInt() ?? 0,
-        dropped: (json['dropped'] as num?)?.toInt() ?? 0,
-        totalEpisodesWatched:
-            (json['total_episodes_watched'] as num?)?.toInt() ?? 0,
-        averageScore: (json['average_score'] as num?)?.toDouble(),
-        followerCount: (json['follower_count'] as num?)?.toInt() ?? 0,
-        followingCount: (json['following_count'] as num?)?.toInt() ?? 0,
-        achievementCount: (json['achievement_count'] as num?)?.toInt() ?? 0,
-        postCount: (json['post_count'] as num?)?.toInt() ?? 0,
-        followerAvatars: (json['follower_avatars'] as List<dynamic>?)
-                ?.map((e) => e as String)
-                .toList() ??
-            const [],
-      );
+    watching: (json['watching'] as num?)?.toInt() ?? 0,
+    completed: (json['completed'] as num?)?.toInt() ?? 0,
+    planning: (json['planning'] as num?)?.toInt() ?? 0,
+    paused: (json['paused'] as num?)?.toInt() ?? 0,
+    dropped: (json['dropped'] as num?)?.toInt() ?? 0,
+    totalEpisodesWatched:
+        (json['total_episodes_watched'] as num?)?.toInt() ?? 0,
+    averageScore: (json['average_score'] as num?)?.toDouble(),
+    followerCount: (json['follower_count'] as num?)?.toInt() ?? 0,
+    followingCount: (json['following_count'] as num?)?.toInt() ?? 0,
+    achievementCount: (json['achievement_count'] as num?)?.toInt() ?? 0,
+    postCount: (json['post_count'] as num?)?.toInt() ?? 0,
+    followerAvatars:
+        (json['follower_avatars'] as List<dynamic>?)
+            ?.map((e) => e as String)
+            .toList() ??
+        const [],
+  );
 }
 
 class ProfileRepository {
@@ -62,14 +63,16 @@ class ProfileRepository {
   final ApiClient _client;
 
   Future<ProfileStats> myStats() async {
-    final res =
-        await _client.get<Map<String, dynamic>>('/api/v1/users/me/stats');
+    final res = await _client.get<Map<String, dynamic>>(
+      '/api/v1/users/me/stats',
+    );
     return ProfileStats.fromJson(res.data!);
   }
 
   Future<ProfileStats> userStats(String username) async {
-    final res = await _client
-        .get<Map<String, dynamic>>('/api/v1/users/$username/stats');
+    final res = await _client.get<Map<String, dynamic>>(
+      '/api/v1/users/$username/stats',
+    );
     return ProfileStats.fromJson(res.data!);
   }
 
@@ -77,6 +80,8 @@ class ProfileRepository {
     String? displayName,
     String? bio,
     String? avatarUrl,
+    String? avatarData,
+    bool removeAvatar = false,
     String? bannerUrl,
   }) async {
     final res = await _client.patch<Map<String, dynamic>>(
@@ -84,7 +89,9 @@ class ProfileRepository {
       data: {
         if (displayName != null) 'display_name': displayName,
         if (bio != null) 'bio': bio,
-        if (avatarUrl != null) 'avatar_url': avatarUrl,
+        if (avatarData != null) 'avatar_data': avatarData,
+        if (removeAvatar || avatarUrl != null)
+          'avatar_url': removeAvatar ? null : avatarUrl,
         if (bannerUrl != null) 'banner_url': bannerUrl,
       },
     );

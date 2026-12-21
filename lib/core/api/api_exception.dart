@@ -26,10 +26,12 @@ class ApiException implements Exception {
     }
     if (statusCode == 401) return 'Please sign in again.';
     if (statusCode == 403 && message == 'Registration is invitation only') {
-      return 'This beta is invitation only. Sign in with an existing test account.';
+      return 'Registration is currently limited. Try guest mode or sign in to your existing account.';
     }
     if (statusCode == 403) return 'You do not have permission to do that.';
     if (statusCode == 404) return 'That item could not be found.';
+    if (statusCode == 413) return 'Choose a smaller photo and try again.';
+    if (statusCode == 429) return 'Please wait a minute before trying again.';
     if (statusCode == 409) return message;
     if (statusCode == 422) return _validationMessage();
     if (statusCode >= 500) {
@@ -66,7 +68,9 @@ class ApiException implements Exception {
     return ApiException(
       statusCode: statusCode,
       code: 'unknown',
-      message: data?.toString() ?? 'Request failed',
+      message: data is Map && data['detail'] is String
+          ? data['detail'] as String
+          : data?.toString() ?? 'Request failed',
     );
   }
 }

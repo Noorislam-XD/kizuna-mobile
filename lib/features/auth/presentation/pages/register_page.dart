@@ -64,7 +64,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Text(
-                  'Invited testers can sign up with their invited email. We will send a link to verify the address.',
+                  'Create a free account with your email. Open the link in your inbox to verify it, then return to Kizuna.',
                 ),
                 const SizedBox(height: 20),
                 TextFormField(
