@@ -1,7 +1,7 @@
 name: kizuna
 description: Kizuna - anime social identity platform
 publish_to: 'none'
-version: 0.3.2-beta+14
+version: 0.3.3-beta+15
 
 environment:
   sdk: ">=3.12.0 <4.0.0"
