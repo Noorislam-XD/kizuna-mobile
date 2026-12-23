@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'bulletins_page.dart';
 import '../../data/notification_repository.dart';
 import '../../domain/models/notification.dart';
 
@@ -16,6 +17,13 @@ class NotificationsPage extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Notifications'),
         actions: [
+          IconButton(
+            tooltip: 'Updates and announcements',
+            icon: const Icon(Icons.campaign_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const BulletinsPage()),
+            ),
+          ),
           TextButton(
             onPressed: () async {
               await ref.read(notificationRepositoryProvider).markAllRead();
